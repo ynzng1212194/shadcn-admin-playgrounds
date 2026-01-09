@@ -28,9 +28,14 @@ import { Route as AuthenticatedSettingsRouteRouteImport } from './routes/_authen
 import { Route as AuthenticatedUsersIndexRouteImport } from './routes/_authenticated/users/index'
 import { Route as AuthenticatedTasksIndexRouteImport } from './routes/_authenticated/tasks/index'
 import { Route as AuthenticatedSettingsIndexRouteImport } from './routes/_authenticated/settings/index'
+import { Route as AuthenticatedMarketingIndexRouteImport } from './routes/_authenticated/marketing/index'
+import { Route as AuthenticatedLearningIndexRouteImport } from './routes/_authenticated/learning/index'
+import { Route as AuthenticatedHrIndexRouteImport } from './routes/_authenticated/hr/index'
 import { Route as AuthenticatedHelpCenterIndexRouteImport } from './routes/_authenticated/help-center/index'
 import { Route as AuthenticatedChatsIndexRouteImport } from './routes/_authenticated/chats/index'
 import { Route as AuthenticatedAppsIndexRouteImport } from './routes/_authenticated/apps/index'
+import { Route as AuthenticatedAnalyticsIndexRouteImport } from './routes/_authenticated/analytics/index'
+import { Route as AuthenticatedAiIndexRouteImport } from './routes/_authenticated/ai/index'
 import { Route as ClerkAuthenticatedUserManagementRouteImport } from './routes/clerk/_authenticated/user-management'
 import { Route as ClerkauthSignUpRouteImport } from './routes/clerk/(auth)/sign-up'
 import { Route as ClerkauthSignInRouteImport } from './routes/clerk/(auth)/sign-in'
@@ -38,7 +43,25 @@ import { Route as AuthenticatedSettingsNotificationsRouteImport } from './routes
 import { Route as AuthenticatedSettingsDisplayRouteImport } from './routes/_authenticated/settings/display'
 import { Route as AuthenticatedSettingsAppearanceRouteImport } from './routes/_authenticated/settings/appearance'
 import { Route as AuthenticatedSettingsAccountRouteImport } from './routes/_authenticated/settings/account'
+import { Route as AuthenticatedMarketingWaitlistRouteImport } from './routes/_authenticated/marketing/waitlist'
+import { Route as AuthenticatedMarketingSocialRouteImport } from './routes/_authenticated/marketing/social'
+import { Route as AuthenticatedMarketingSeoRouteImport } from './routes/_authenticated/marketing/seo'
+import { Route as AuthenticatedMarketingEmailRouteImport } from './routes/_authenticated/marketing/email'
+import { Route as AuthenticatedLearningNotesRouteImport } from './routes/_authenticated/learning/notes'
+import { Route as AuthenticatedLearningCoursesRouteImport } from './routes/_authenticated/learning/courses'
+import { Route as AuthenticatedLearningAttendanceRouteImport } from './routes/_authenticated/learning/attendance'
+import { Route as AuthenticatedLearningAssignmentsRouteImport } from './routes/_authenticated/learning/assignments'
+import { Route as AuthenticatedHrTimeTrackingRouteImport } from './routes/_authenticated/hr/time-tracking'
+import { Route as AuthenticatedHrOnboardingRouteImport } from './routes/_authenticated/hr/onboarding'
+import { Route as AuthenticatedHrCandidatesRouteImport } from './routes/_authenticated/hr/candidates'
+import { Route as AuthenticatedHrAtsRouteImport } from './routes/_authenticated/hr/ats'
 import { Route as AuthenticatedErrorsErrorRouteImport } from './routes/_authenticated/errors/$error'
+import { Route as AuthenticatedAnalyticsReportsRouteImport } from './routes/_authenticated/analytics/reports'
+import { Route as AuthenticatedAnalyticsPredictiveRouteImport } from './routes/_authenticated/analytics/predictive'
+import { Route as AuthenticatedAnalyticsDashboardsRouteImport } from './routes/_authenticated/analytics/dashboards'
+import { Route as AuthenticatedAiDetectorRouteImport } from './routes/_authenticated/ai/detector'
+import { Route as AuthenticatedAiCodeCheckerRouteImport } from './routes/_authenticated/ai/code-checker'
+import { Route as AuthenticatedAiChatbotRouteImport } from './routes/_authenticated/ai/chatbot'
 
 const ClerkRouteRoute = ClerkRouteRouteImport.update({
   id: '/clerk',
@@ -134,6 +157,23 @@ const AuthenticatedSettingsIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedSettingsRouteRoute,
   } as any)
+const AuthenticatedMarketingIndexRoute =
+  AuthenticatedMarketingIndexRouteImport.update({
+    id: '/marketing/',
+    path: '/marketing/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedLearningIndexRoute =
+  AuthenticatedLearningIndexRouteImport.update({
+    id: '/learning/',
+    path: '/learning/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedHrIndexRoute = AuthenticatedHrIndexRouteImport.update({
+  id: '/hr/',
+  path: '/hr/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedHelpCenterIndexRoute =
   AuthenticatedHelpCenterIndexRouteImport.update({
     id: '/help-center/',
@@ -148,6 +188,17 @@ const AuthenticatedChatsIndexRoute = AuthenticatedChatsIndexRouteImport.update({
 const AuthenticatedAppsIndexRoute = AuthenticatedAppsIndexRouteImport.update({
   id: '/apps/',
   path: '/apps/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAnalyticsIndexRoute =
+  AuthenticatedAnalyticsIndexRouteImport.update({
+    id: '/analytics/',
+    path: '/analytics/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAiIndexRoute = AuthenticatedAiIndexRouteImport.update({
+  id: '/ai/',
+  path: '/ai/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ClerkAuthenticatedUserManagementRoute =
@@ -190,12 +241,117 @@ const AuthenticatedSettingsAccountRoute =
     path: '/account',
     getParentRoute: () => AuthenticatedSettingsRouteRoute,
   } as any)
+const AuthenticatedMarketingWaitlistRoute =
+  AuthenticatedMarketingWaitlistRouteImport.update({
+    id: '/marketing/waitlist',
+    path: '/marketing/waitlist',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMarketingSocialRoute =
+  AuthenticatedMarketingSocialRouteImport.update({
+    id: '/marketing/social',
+    path: '/marketing/social',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMarketingSeoRoute =
+  AuthenticatedMarketingSeoRouteImport.update({
+    id: '/marketing/seo',
+    path: '/marketing/seo',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMarketingEmailRoute =
+  AuthenticatedMarketingEmailRouteImport.update({
+    id: '/marketing/email',
+    path: '/marketing/email',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedLearningNotesRoute =
+  AuthenticatedLearningNotesRouteImport.update({
+    id: '/learning/notes',
+    path: '/learning/notes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedLearningCoursesRoute =
+  AuthenticatedLearningCoursesRouteImport.update({
+    id: '/learning/courses',
+    path: '/learning/courses',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedLearningAttendanceRoute =
+  AuthenticatedLearningAttendanceRouteImport.update({
+    id: '/learning/attendance',
+    path: '/learning/attendance',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedLearningAssignmentsRoute =
+  AuthenticatedLearningAssignmentsRouteImport.update({
+    id: '/learning/assignments',
+    path: '/learning/assignments',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedHrTimeTrackingRoute =
+  AuthenticatedHrTimeTrackingRouteImport.update({
+    id: '/hr/time-tracking',
+    path: '/hr/time-tracking',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedHrOnboardingRoute =
+  AuthenticatedHrOnboardingRouteImport.update({
+    id: '/hr/onboarding',
+    path: '/hr/onboarding',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedHrCandidatesRoute =
+  AuthenticatedHrCandidatesRouteImport.update({
+    id: '/hr/candidates',
+    path: '/hr/candidates',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedHrAtsRoute = AuthenticatedHrAtsRouteImport.update({
+  id: '/hr/ats',
+  path: '/hr/ats',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedErrorsErrorRoute =
   AuthenticatedErrorsErrorRouteImport.update({
     id: '/errors/$error',
     path: '/errors/$error',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAnalyticsReportsRoute =
+  AuthenticatedAnalyticsReportsRouteImport.update({
+    id: '/analytics/reports',
+    path: '/analytics/reports',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAnalyticsPredictiveRoute =
+  AuthenticatedAnalyticsPredictiveRouteImport.update({
+    id: '/analytics/predictive',
+    path: '/analytics/predictive',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAnalyticsDashboardsRoute =
+  AuthenticatedAnalyticsDashboardsRouteImport.update({
+    id: '/analytics/dashboards',
+    path: '/analytics/dashboards',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAiDetectorRoute = AuthenticatedAiDetectorRouteImport.update({
+  id: '/ai/detector',
+  path: '/ai/detector',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAiCodeCheckerRoute =
+  AuthenticatedAiCodeCheckerRouteImport.update({
+    id: '/ai/code-checker',
+    path: '/ai/code-checker',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAiChatbotRoute = AuthenticatedAiChatbotRouteImport.update({
+  id: '/ai/chatbot',
+  path: '/ai/chatbot',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/clerk': typeof ClerkAuthenticatedRouteRouteWithChildren
@@ -211,7 +367,25 @@ export interface FileRoutesByFullPath {
   '/500': typeof errors500Route
   '/503': typeof errors503Route
   '/': typeof AuthenticatedIndexRoute
+  '/ai/chatbot': typeof AuthenticatedAiChatbotRoute
+  '/ai/code-checker': typeof AuthenticatedAiCodeCheckerRoute
+  '/ai/detector': typeof AuthenticatedAiDetectorRoute
+  '/analytics/dashboards': typeof AuthenticatedAnalyticsDashboardsRoute
+  '/analytics/predictive': typeof AuthenticatedAnalyticsPredictiveRoute
+  '/analytics/reports': typeof AuthenticatedAnalyticsReportsRoute
   '/errors/$error': typeof AuthenticatedErrorsErrorRoute
+  '/hr/ats': typeof AuthenticatedHrAtsRoute
+  '/hr/candidates': typeof AuthenticatedHrCandidatesRoute
+  '/hr/onboarding': typeof AuthenticatedHrOnboardingRoute
+  '/hr/time-tracking': typeof AuthenticatedHrTimeTrackingRoute
+  '/learning/assignments': typeof AuthenticatedLearningAssignmentsRoute
+  '/learning/attendance': typeof AuthenticatedLearningAttendanceRoute
+  '/learning/courses': typeof AuthenticatedLearningCoursesRoute
+  '/learning/notes': typeof AuthenticatedLearningNotesRoute
+  '/marketing/email': typeof AuthenticatedMarketingEmailRoute
+  '/marketing/seo': typeof AuthenticatedMarketingSeoRoute
+  '/marketing/social': typeof AuthenticatedMarketingSocialRoute
+  '/marketing/waitlist': typeof AuthenticatedMarketingWaitlistRoute
   '/settings/account': typeof AuthenticatedSettingsAccountRoute
   '/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
   '/settings/display': typeof AuthenticatedSettingsDisplayRoute
@@ -219,9 +393,14 @@ export interface FileRoutesByFullPath {
   '/clerk/sign-in': typeof ClerkauthSignInRoute
   '/clerk/sign-up': typeof ClerkauthSignUpRoute
   '/clerk/user-management': typeof ClerkAuthenticatedUserManagementRoute
+  '/ai': typeof AuthenticatedAiIndexRoute
+  '/analytics': typeof AuthenticatedAnalyticsIndexRoute
   '/apps': typeof AuthenticatedAppsIndexRoute
   '/chats': typeof AuthenticatedChatsIndexRoute
   '/help-center': typeof AuthenticatedHelpCenterIndexRoute
+  '/hr': typeof AuthenticatedHrIndexRoute
+  '/learning': typeof AuthenticatedLearningIndexRoute
+  '/marketing': typeof AuthenticatedMarketingIndexRoute
   '/settings/': typeof AuthenticatedSettingsIndexRoute
   '/tasks': typeof AuthenticatedTasksIndexRoute
   '/users': typeof AuthenticatedUsersIndexRoute
@@ -239,7 +418,25 @@ export interface FileRoutesByTo {
   '/500': typeof errors500Route
   '/503': typeof errors503Route
   '/': typeof AuthenticatedIndexRoute
+  '/ai/chatbot': typeof AuthenticatedAiChatbotRoute
+  '/ai/code-checker': typeof AuthenticatedAiCodeCheckerRoute
+  '/ai/detector': typeof AuthenticatedAiDetectorRoute
+  '/analytics/dashboards': typeof AuthenticatedAnalyticsDashboardsRoute
+  '/analytics/predictive': typeof AuthenticatedAnalyticsPredictiveRoute
+  '/analytics/reports': typeof AuthenticatedAnalyticsReportsRoute
   '/errors/$error': typeof AuthenticatedErrorsErrorRoute
+  '/hr/ats': typeof AuthenticatedHrAtsRoute
+  '/hr/candidates': typeof AuthenticatedHrCandidatesRoute
+  '/hr/onboarding': typeof AuthenticatedHrOnboardingRoute
+  '/hr/time-tracking': typeof AuthenticatedHrTimeTrackingRoute
+  '/learning/assignments': typeof AuthenticatedLearningAssignmentsRoute
+  '/learning/attendance': typeof AuthenticatedLearningAttendanceRoute
+  '/learning/courses': typeof AuthenticatedLearningCoursesRoute
+  '/learning/notes': typeof AuthenticatedLearningNotesRoute
+  '/marketing/email': typeof AuthenticatedMarketingEmailRoute
+  '/marketing/seo': typeof AuthenticatedMarketingSeoRoute
+  '/marketing/social': typeof AuthenticatedMarketingSocialRoute
+  '/marketing/waitlist': typeof AuthenticatedMarketingWaitlistRoute
   '/settings/account': typeof AuthenticatedSettingsAccountRoute
   '/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
   '/settings/display': typeof AuthenticatedSettingsDisplayRoute
@@ -247,9 +444,14 @@ export interface FileRoutesByTo {
   '/clerk/sign-in': typeof ClerkauthSignInRoute
   '/clerk/sign-up': typeof ClerkauthSignUpRoute
   '/clerk/user-management': typeof ClerkAuthenticatedUserManagementRoute
+  '/ai': typeof AuthenticatedAiIndexRoute
+  '/analytics': typeof AuthenticatedAnalyticsIndexRoute
   '/apps': typeof AuthenticatedAppsIndexRoute
   '/chats': typeof AuthenticatedChatsIndexRoute
   '/help-center': typeof AuthenticatedHelpCenterIndexRoute
+  '/hr': typeof AuthenticatedHrIndexRoute
+  '/learning': typeof AuthenticatedLearningIndexRoute
+  '/marketing': typeof AuthenticatedMarketingIndexRoute
   '/settings': typeof AuthenticatedSettingsIndexRoute
   '/tasks': typeof AuthenticatedTasksIndexRoute
   '/users': typeof AuthenticatedUsersIndexRoute
@@ -272,7 +474,25 @@ export interface FileRoutesById {
   '/(errors)/500': typeof errors500Route
   '/(errors)/503': typeof errors503Route
   '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/_authenticated/ai/chatbot': typeof AuthenticatedAiChatbotRoute
+  '/_authenticated/ai/code-checker': typeof AuthenticatedAiCodeCheckerRoute
+  '/_authenticated/ai/detector': typeof AuthenticatedAiDetectorRoute
+  '/_authenticated/analytics/dashboards': typeof AuthenticatedAnalyticsDashboardsRoute
+  '/_authenticated/analytics/predictive': typeof AuthenticatedAnalyticsPredictiveRoute
+  '/_authenticated/analytics/reports': typeof AuthenticatedAnalyticsReportsRoute
   '/_authenticated/errors/$error': typeof AuthenticatedErrorsErrorRoute
+  '/_authenticated/hr/ats': typeof AuthenticatedHrAtsRoute
+  '/_authenticated/hr/candidates': typeof AuthenticatedHrCandidatesRoute
+  '/_authenticated/hr/onboarding': typeof AuthenticatedHrOnboardingRoute
+  '/_authenticated/hr/time-tracking': typeof AuthenticatedHrTimeTrackingRoute
+  '/_authenticated/learning/assignments': typeof AuthenticatedLearningAssignmentsRoute
+  '/_authenticated/learning/attendance': typeof AuthenticatedLearningAttendanceRoute
+  '/_authenticated/learning/courses': typeof AuthenticatedLearningCoursesRoute
+  '/_authenticated/learning/notes': typeof AuthenticatedLearningNotesRoute
+  '/_authenticated/marketing/email': typeof AuthenticatedMarketingEmailRoute
+  '/_authenticated/marketing/seo': typeof AuthenticatedMarketingSeoRoute
+  '/_authenticated/marketing/social': typeof AuthenticatedMarketingSocialRoute
+  '/_authenticated/marketing/waitlist': typeof AuthenticatedMarketingWaitlistRoute
   '/_authenticated/settings/account': typeof AuthenticatedSettingsAccountRoute
   '/_authenticated/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
   '/_authenticated/settings/display': typeof AuthenticatedSettingsDisplayRoute
@@ -280,9 +500,14 @@ export interface FileRoutesById {
   '/clerk/(auth)/sign-in': typeof ClerkauthSignInRoute
   '/clerk/(auth)/sign-up': typeof ClerkauthSignUpRoute
   '/clerk/_authenticated/user-management': typeof ClerkAuthenticatedUserManagementRoute
+  '/_authenticated/ai/': typeof AuthenticatedAiIndexRoute
+  '/_authenticated/analytics/': typeof AuthenticatedAnalyticsIndexRoute
   '/_authenticated/apps/': typeof AuthenticatedAppsIndexRoute
   '/_authenticated/chats/': typeof AuthenticatedChatsIndexRoute
   '/_authenticated/help-center/': typeof AuthenticatedHelpCenterIndexRoute
+  '/_authenticated/hr/': typeof AuthenticatedHrIndexRoute
+  '/_authenticated/learning/': typeof AuthenticatedLearningIndexRoute
+  '/_authenticated/marketing/': typeof AuthenticatedMarketingIndexRoute
   '/_authenticated/settings/': typeof AuthenticatedSettingsIndexRoute
   '/_authenticated/tasks/': typeof AuthenticatedTasksIndexRoute
   '/_authenticated/users/': typeof AuthenticatedUsersIndexRoute
@@ -303,7 +528,25 @@ export interface FileRouteTypes {
     | '/500'
     | '/503'
     | '/'
+    | '/ai/chatbot'
+    | '/ai/code-checker'
+    | '/ai/detector'
+    | '/analytics/dashboards'
+    | '/analytics/predictive'
+    | '/analytics/reports'
     | '/errors/$error'
+    | '/hr/ats'
+    | '/hr/candidates'
+    | '/hr/onboarding'
+    | '/hr/time-tracking'
+    | '/learning/assignments'
+    | '/learning/attendance'
+    | '/learning/courses'
+    | '/learning/notes'
+    | '/marketing/email'
+    | '/marketing/seo'
+    | '/marketing/social'
+    | '/marketing/waitlist'
     | '/settings/account'
     | '/settings/appearance'
     | '/settings/display'
@@ -311,9 +554,14 @@ export interface FileRouteTypes {
     | '/clerk/sign-in'
     | '/clerk/sign-up'
     | '/clerk/user-management'
+    | '/ai'
+    | '/analytics'
     | '/apps'
     | '/chats'
     | '/help-center'
+    | '/hr'
+    | '/learning'
+    | '/marketing'
     | '/settings/'
     | '/tasks'
     | '/users'
@@ -331,7 +579,25 @@ export interface FileRouteTypes {
     | '/500'
     | '/503'
     | '/'
+    | '/ai/chatbot'
+    | '/ai/code-checker'
+    | '/ai/detector'
+    | '/analytics/dashboards'
+    | '/analytics/predictive'
+    | '/analytics/reports'
     | '/errors/$error'
+    | '/hr/ats'
+    | '/hr/candidates'
+    | '/hr/onboarding'
+    | '/hr/time-tracking'
+    | '/learning/assignments'
+    | '/learning/attendance'
+    | '/learning/courses'
+    | '/learning/notes'
+    | '/marketing/email'
+    | '/marketing/seo'
+    | '/marketing/social'
+    | '/marketing/waitlist'
     | '/settings/account'
     | '/settings/appearance'
     | '/settings/display'
@@ -339,9 +605,14 @@ export interface FileRouteTypes {
     | '/clerk/sign-in'
     | '/clerk/sign-up'
     | '/clerk/user-management'
+    | '/ai'
+    | '/analytics'
     | '/apps'
     | '/chats'
     | '/help-center'
+    | '/hr'
+    | '/learning'
+    | '/marketing'
     | '/settings'
     | '/tasks'
     | '/users'
@@ -363,7 +634,25 @@ export interface FileRouteTypes {
     | '/(errors)/500'
     | '/(errors)/503'
     | '/_authenticated/'
+    | '/_authenticated/ai/chatbot'
+    | '/_authenticated/ai/code-checker'
+    | '/_authenticated/ai/detector'
+    | '/_authenticated/analytics/dashboards'
+    | '/_authenticated/analytics/predictive'
+    | '/_authenticated/analytics/reports'
     | '/_authenticated/errors/$error'
+    | '/_authenticated/hr/ats'
+    | '/_authenticated/hr/candidates'
+    | '/_authenticated/hr/onboarding'
+    | '/_authenticated/hr/time-tracking'
+    | '/_authenticated/learning/assignments'
+    | '/_authenticated/learning/attendance'
+    | '/_authenticated/learning/courses'
+    | '/_authenticated/learning/notes'
+    | '/_authenticated/marketing/email'
+    | '/_authenticated/marketing/seo'
+    | '/_authenticated/marketing/social'
+    | '/_authenticated/marketing/waitlist'
     | '/_authenticated/settings/account'
     | '/_authenticated/settings/appearance'
     | '/_authenticated/settings/display'
@@ -371,9 +660,14 @@ export interface FileRouteTypes {
     | '/clerk/(auth)/sign-in'
     | '/clerk/(auth)/sign-up'
     | '/clerk/_authenticated/user-management'
+    | '/_authenticated/ai/'
+    | '/_authenticated/analytics/'
     | '/_authenticated/apps/'
     | '/_authenticated/chats/'
     | '/_authenticated/help-center/'
+    | '/_authenticated/hr/'
+    | '/_authenticated/learning/'
+    | '/_authenticated/marketing/'
     | '/_authenticated/settings/'
     | '/_authenticated/tasks/'
     | '/_authenticated/users/'
@@ -529,6 +823,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsIndexRouteImport
       parentRoute: typeof AuthenticatedSettingsRouteRoute
     }
+    '/_authenticated/marketing/': {
+      id: '/_authenticated/marketing/'
+      path: '/marketing'
+      fullPath: '/marketing'
+      preLoaderRoute: typeof AuthenticatedMarketingIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/learning/': {
+      id: '/_authenticated/learning/'
+      path: '/learning'
+      fullPath: '/learning'
+      preLoaderRoute: typeof AuthenticatedLearningIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/hr/': {
+      id: '/_authenticated/hr/'
+      path: '/hr'
+      fullPath: '/hr'
+      preLoaderRoute: typeof AuthenticatedHrIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/help-center/': {
       id: '/_authenticated/help-center/'
       path: '/help-center'
@@ -548,6 +863,20 @@ declare module '@tanstack/react-router' {
       path: '/apps'
       fullPath: '/apps'
       preLoaderRoute: typeof AuthenticatedAppsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/analytics/': {
+      id: '/_authenticated/analytics/'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AuthenticatedAnalyticsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ai/': {
+      id: '/_authenticated/ai/'
+      path: '/ai'
+      fullPath: '/ai'
+      preLoaderRoute: typeof AuthenticatedAiIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/clerk/_authenticated/user-management': {
@@ -599,11 +928,137 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsAccountRouteImport
       parentRoute: typeof AuthenticatedSettingsRouteRoute
     }
+    '/_authenticated/marketing/waitlist': {
+      id: '/_authenticated/marketing/waitlist'
+      path: '/marketing/waitlist'
+      fullPath: '/marketing/waitlist'
+      preLoaderRoute: typeof AuthenticatedMarketingWaitlistRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/marketing/social': {
+      id: '/_authenticated/marketing/social'
+      path: '/marketing/social'
+      fullPath: '/marketing/social'
+      preLoaderRoute: typeof AuthenticatedMarketingSocialRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/marketing/seo': {
+      id: '/_authenticated/marketing/seo'
+      path: '/marketing/seo'
+      fullPath: '/marketing/seo'
+      preLoaderRoute: typeof AuthenticatedMarketingSeoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/marketing/email': {
+      id: '/_authenticated/marketing/email'
+      path: '/marketing/email'
+      fullPath: '/marketing/email'
+      preLoaderRoute: typeof AuthenticatedMarketingEmailRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/learning/notes': {
+      id: '/_authenticated/learning/notes'
+      path: '/learning/notes'
+      fullPath: '/learning/notes'
+      preLoaderRoute: typeof AuthenticatedLearningNotesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/learning/courses': {
+      id: '/_authenticated/learning/courses'
+      path: '/learning/courses'
+      fullPath: '/learning/courses'
+      preLoaderRoute: typeof AuthenticatedLearningCoursesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/learning/attendance': {
+      id: '/_authenticated/learning/attendance'
+      path: '/learning/attendance'
+      fullPath: '/learning/attendance'
+      preLoaderRoute: typeof AuthenticatedLearningAttendanceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/learning/assignments': {
+      id: '/_authenticated/learning/assignments'
+      path: '/learning/assignments'
+      fullPath: '/learning/assignments'
+      preLoaderRoute: typeof AuthenticatedLearningAssignmentsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/hr/time-tracking': {
+      id: '/_authenticated/hr/time-tracking'
+      path: '/hr/time-tracking'
+      fullPath: '/hr/time-tracking'
+      preLoaderRoute: typeof AuthenticatedHrTimeTrackingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/hr/onboarding': {
+      id: '/_authenticated/hr/onboarding'
+      path: '/hr/onboarding'
+      fullPath: '/hr/onboarding'
+      preLoaderRoute: typeof AuthenticatedHrOnboardingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/hr/candidates': {
+      id: '/_authenticated/hr/candidates'
+      path: '/hr/candidates'
+      fullPath: '/hr/candidates'
+      preLoaderRoute: typeof AuthenticatedHrCandidatesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/hr/ats': {
+      id: '/_authenticated/hr/ats'
+      path: '/hr/ats'
+      fullPath: '/hr/ats'
+      preLoaderRoute: typeof AuthenticatedHrAtsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/errors/$error': {
       id: '/_authenticated/errors/$error'
       path: '/errors/$error'
       fullPath: '/errors/$error'
       preLoaderRoute: typeof AuthenticatedErrorsErrorRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/analytics/reports': {
+      id: '/_authenticated/analytics/reports'
+      path: '/analytics/reports'
+      fullPath: '/analytics/reports'
+      preLoaderRoute: typeof AuthenticatedAnalyticsReportsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/analytics/predictive': {
+      id: '/_authenticated/analytics/predictive'
+      path: '/analytics/predictive'
+      fullPath: '/analytics/predictive'
+      preLoaderRoute: typeof AuthenticatedAnalyticsPredictiveRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/analytics/dashboards': {
+      id: '/_authenticated/analytics/dashboards'
+      path: '/analytics/dashboards'
+      fullPath: '/analytics/dashboards'
+      preLoaderRoute: typeof AuthenticatedAnalyticsDashboardsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ai/detector': {
+      id: '/_authenticated/ai/detector'
+      path: '/ai/detector'
+      fullPath: '/ai/detector'
+      preLoaderRoute: typeof AuthenticatedAiDetectorRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ai/code-checker': {
+      id: '/_authenticated/ai/code-checker'
+      path: '/ai/code-checker'
+      fullPath: '/ai/code-checker'
+      preLoaderRoute: typeof AuthenticatedAiCodeCheckerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ai/chatbot': {
+      id: '/_authenticated/ai/chatbot'
+      path: '/ai/chatbot'
+      fullPath: '/ai/chatbot'
+      preLoaderRoute: typeof AuthenticatedAiChatbotRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
   }
@@ -635,10 +1090,33 @@ const AuthenticatedSettingsRouteRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedSettingsRouteRoute: typeof AuthenticatedSettingsRouteRouteWithChildren
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedAiChatbotRoute: typeof AuthenticatedAiChatbotRoute
+  AuthenticatedAiCodeCheckerRoute: typeof AuthenticatedAiCodeCheckerRoute
+  AuthenticatedAiDetectorRoute: typeof AuthenticatedAiDetectorRoute
+  AuthenticatedAnalyticsDashboardsRoute: typeof AuthenticatedAnalyticsDashboardsRoute
+  AuthenticatedAnalyticsPredictiveRoute: typeof AuthenticatedAnalyticsPredictiveRoute
+  AuthenticatedAnalyticsReportsRoute: typeof AuthenticatedAnalyticsReportsRoute
   AuthenticatedErrorsErrorRoute: typeof AuthenticatedErrorsErrorRoute
+  AuthenticatedHrAtsRoute: typeof AuthenticatedHrAtsRoute
+  AuthenticatedHrCandidatesRoute: typeof AuthenticatedHrCandidatesRoute
+  AuthenticatedHrOnboardingRoute: typeof AuthenticatedHrOnboardingRoute
+  AuthenticatedHrTimeTrackingRoute: typeof AuthenticatedHrTimeTrackingRoute
+  AuthenticatedLearningAssignmentsRoute: typeof AuthenticatedLearningAssignmentsRoute
+  AuthenticatedLearningAttendanceRoute: typeof AuthenticatedLearningAttendanceRoute
+  AuthenticatedLearningCoursesRoute: typeof AuthenticatedLearningCoursesRoute
+  AuthenticatedLearningNotesRoute: typeof AuthenticatedLearningNotesRoute
+  AuthenticatedMarketingEmailRoute: typeof AuthenticatedMarketingEmailRoute
+  AuthenticatedMarketingSeoRoute: typeof AuthenticatedMarketingSeoRoute
+  AuthenticatedMarketingSocialRoute: typeof AuthenticatedMarketingSocialRoute
+  AuthenticatedMarketingWaitlistRoute: typeof AuthenticatedMarketingWaitlistRoute
+  AuthenticatedAiIndexRoute: typeof AuthenticatedAiIndexRoute
+  AuthenticatedAnalyticsIndexRoute: typeof AuthenticatedAnalyticsIndexRoute
   AuthenticatedAppsIndexRoute: typeof AuthenticatedAppsIndexRoute
   AuthenticatedChatsIndexRoute: typeof AuthenticatedChatsIndexRoute
   AuthenticatedHelpCenterIndexRoute: typeof AuthenticatedHelpCenterIndexRoute
+  AuthenticatedHrIndexRoute: typeof AuthenticatedHrIndexRoute
+  AuthenticatedLearningIndexRoute: typeof AuthenticatedLearningIndexRoute
+  AuthenticatedMarketingIndexRoute: typeof AuthenticatedMarketingIndexRoute
   AuthenticatedTasksIndexRoute: typeof AuthenticatedTasksIndexRoute
   AuthenticatedUsersIndexRoute: typeof AuthenticatedUsersIndexRoute
 }
@@ -646,10 +1124,33 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSettingsRouteRoute: AuthenticatedSettingsRouteRouteWithChildren,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+  AuthenticatedAiChatbotRoute: AuthenticatedAiChatbotRoute,
+  AuthenticatedAiCodeCheckerRoute: AuthenticatedAiCodeCheckerRoute,
+  AuthenticatedAiDetectorRoute: AuthenticatedAiDetectorRoute,
+  AuthenticatedAnalyticsDashboardsRoute: AuthenticatedAnalyticsDashboardsRoute,
+  AuthenticatedAnalyticsPredictiveRoute: AuthenticatedAnalyticsPredictiveRoute,
+  AuthenticatedAnalyticsReportsRoute: AuthenticatedAnalyticsReportsRoute,
   AuthenticatedErrorsErrorRoute: AuthenticatedErrorsErrorRoute,
+  AuthenticatedHrAtsRoute: AuthenticatedHrAtsRoute,
+  AuthenticatedHrCandidatesRoute: AuthenticatedHrCandidatesRoute,
+  AuthenticatedHrOnboardingRoute: AuthenticatedHrOnboardingRoute,
+  AuthenticatedHrTimeTrackingRoute: AuthenticatedHrTimeTrackingRoute,
+  AuthenticatedLearningAssignmentsRoute: AuthenticatedLearningAssignmentsRoute,
+  AuthenticatedLearningAttendanceRoute: AuthenticatedLearningAttendanceRoute,
+  AuthenticatedLearningCoursesRoute: AuthenticatedLearningCoursesRoute,
+  AuthenticatedLearningNotesRoute: AuthenticatedLearningNotesRoute,
+  AuthenticatedMarketingEmailRoute: AuthenticatedMarketingEmailRoute,
+  AuthenticatedMarketingSeoRoute: AuthenticatedMarketingSeoRoute,
+  AuthenticatedMarketingSocialRoute: AuthenticatedMarketingSocialRoute,
+  AuthenticatedMarketingWaitlistRoute: AuthenticatedMarketingWaitlistRoute,
+  AuthenticatedAiIndexRoute: AuthenticatedAiIndexRoute,
+  AuthenticatedAnalyticsIndexRoute: AuthenticatedAnalyticsIndexRoute,
   AuthenticatedAppsIndexRoute: AuthenticatedAppsIndexRoute,
   AuthenticatedChatsIndexRoute: AuthenticatedChatsIndexRoute,
   AuthenticatedHelpCenterIndexRoute: AuthenticatedHelpCenterIndexRoute,
+  AuthenticatedHrIndexRoute: AuthenticatedHrIndexRoute,
+  AuthenticatedLearningIndexRoute: AuthenticatedLearningIndexRoute,
+  AuthenticatedMarketingIndexRoute: AuthenticatedMarketingIndexRoute,
   AuthenticatedTasksIndexRoute: AuthenticatedTasksIndexRoute,
   AuthenticatedUsersIndexRoute: AuthenticatedUsersIndexRoute,
 }
